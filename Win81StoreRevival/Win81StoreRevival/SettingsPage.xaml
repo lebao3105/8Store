@@ -1,0 +1,300 @@
+﻿<Page
+    x:Class="Win81StoreRevival.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win81StoreRevival"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <!-- Settings Item Template -->
+        <DataTemplate x:Key="SettingsItemTemplate">
+            <Grid Width="500" Height="180" Margin="20,10"
+                  Tapped="SettingsItem_Tapped"
+                  Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Icon on LEFT -->
+                <Grid Grid.Column="0" 
+                      Width="140" 
+                      Height="140"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center">
+                    <Image Source="{Binding IconUrl}" 
+                           Width="140"
+                           Height="140"
+                           Stretch="UniformToFill"
+                           ImageFailed="Image_ImageFailed"/>
+                </Grid>
+
+                <!-- Text on RIGHT -->
+                <StackPanel Grid.Column="1" 
+                            Margin="20,0,0,0"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left">
+                    <!-- Title -->
+                    <TextBlock Text="{Binding Name}" 
+                               FontFamily="Segoe UI"
+                               FontSize="28"
+                               FontWeight="ExtraLight"
+                               Foreground="Black"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Left"
+                               MaxHeight="80"
+                               LineHeight="32"/>
+
+                    <!-- Description -->
+                    <TextBlock Text="{Binding Description}" 
+                               FontFamily="Segoe UI"
+                               FontSize="20"
+                               Foreground="#666666"
+                               FontWeight="ExtraLight"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Left"
+                               Margin="0,8,0,0"
+                               MaxHeight="60"
+                               LineHeight="24"/>
+
+                    <!-- Status/Version -->
+                    <TextBlock Text="{Binding Status}" 
+                               FontFamily="Segoe UI"
+                               FontSize="16"
+                               Foreground="#999999"
+                               FontWeight="ExtraLight"
+                               HorizontalAlignment="Left"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Style for section headers -->
+        <Style x:Key="SectionHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="FontSize" Value="36"/>
+            <Setter Property="FontWeight" Value="Light"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Margin" Value="0,0,0,20"/>
+        </Style>
+    </Page.Resources>
+
+    <!-- Main Grid -->
+    <Grid Background="White">
+        <!-- Green Header -->
+        <Grid Background="#00AA4F" Height="65" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Back Button -->
+            <Button x:Name="TopAppsButton"
+                        Content="Home" 
+                        Grid.Column="0"
+                        Background="Transparent" 
+                        Foreground="White"
+                        FontWeight="SemiLight"
+                        FontSize="20"
+                        Margin="0,5,20,0"
+                        VerticalAlignment="Top"
+                        Padding="10,5"
+                        Click="BackButton_Click"
+                        BorderBrush="{x:Null}"/>
+
+            <!-- Page Title -->
+            <TextBlock Grid.Column="1" 
+                       Text="Settings"
+                       FontFamily="Segoe UI"
+                       FontSize="28"
+                       FontWeight="Light"
+                       Foreground="White"
+                       VerticalAlignment="Center"
+                       Margin="20,0,0,0"/>
+        </Grid>
+        <!-- Main Content -->
+        <ScrollViewer Margin="0,65,0,0"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer.Background>
+                <ImageBrush Stretch="Fill" ImageSource="Assets/Store.png"/>
+            </ScrollViewer.Background>
+            <StackPanel>
+                <!-- App Settings Section -->
+                <StackPanel Margin="60,40,60,0">
+                    <TextBlock Text="Application Settings"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+
+                    <!-- Refresh Apps Button -->
+                    <Grid Width="500" Height="180" Margin="20,10"
+                          Background="Transparent" HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Refresh Icon -->
+                        <Grid Grid.Column="0" 
+                              Width="140" 
+                              Height="140"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center">
+                            <SymbolIcon Symbol="Refresh" 
+                                        Foreground="#00AA4F"
+                                        Width="80"
+                                        Height="80"/>
+                        </Grid>
+                        <!-- Refresh Text and Button -->
+                        <StackPanel Grid.Column="1" 
+                                    Margin="20,0,0,0"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Left">
+                            <!-- Title -->
+                            <TextBlock Text="Refresh Apps" 
+                                       FontFamily="Segoe UI"
+                                       FontSize="28"
+                                       FontWeight="ExtraLight"
+                                       Foreground="Black"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Left"
+                                       MaxHeight="80"
+                                       LineHeight="32"/>
+
+                            <!-- Description -->
+                            <TextBlock Text="Reload all applications from server" 
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       Foreground="#666666"
+                                       FontWeight="ExtraLight"
+                                       TextWrapping="Wrap"
+                                       HorizontalAlignment="Left"
+                                       Margin="0,8,0,0"
+                                       MaxHeight="60"
+                                       LineHeight="24"/>
+
+                            <!-- Refresh Button -->
+                            <Button x:Name="RefreshButton"
+                                    Content="Refresh Now"
+                                    Background="#00AA4F"
+                                    Foreground="White"
+                                    FontFamily="Segoe UI"
+                                    FontSize="18"
+                                    FontWeight="SemiLight"
+                                    HorizontalAlignment="Left"
+                                    Margin="0,15,0,0"
+                                    Padding="20,10"
+                                    Click="RefreshButton_Click"
+                                    BorderBrush="{x:Null}"
+                                    Width="200"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Loading Progress -->
+                    <StackPanel x:Name="LoadingPanel"
+                                Visibility="Collapsed"
+                                Margin="20,20,0,0">
+                        <ProgressRing x:Name="LoadingRing"
+                                      IsActive="True"
+                                      Width="40"
+                                      Height="40"
+                                      Foreground="#00AA4F"/>
+                        <TextBlock Text="Refreshing apps..."
+                                   FontFamily="Segoe UI"
+                                   FontSize="16"
+                                   FontWeight="Light"
+                                   Foreground="#666666"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+
+                    <!-- Status Message -->
+                    <TextBlock x:Name="StatusMessage"
+                               FontFamily="Segoe UI"
+                               FontSize="16"
+                               FontWeight="Light"
+                               Foreground="#00AA4F"
+                               Margin="20,10,0,0"
+                               Visibility="Collapsed"/>
+                </StackPanel>
+
+                <!-- App Information Section -->
+                <StackPanel Margin="60,40,60,20">
+                    <TextBlock Text="App Information"
+                               Style="{StaticResource SectionHeaderStyle}"/>
+
+                    <!-- App Info Items -->
+                    <StackPanel HorizontalAlignment="Left">
+                        <!-- App Name -->
+                        <Grid Width="500" Height="80" Margin="20,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="App Name:"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="Light"
+                                       Foreground="#666666"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="8Store Revival"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="SemiLight"
+                                       Foreground="Black"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Version -->
+                        <Grid Width="500" Height="80" Margin="20,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Version:"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="Light"
+                                       Foreground="#666666"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1"
+                                       Text="1.1.0.2"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="SemiLight"
+                                       Foreground="Black"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <!-- Last Updated -->
+                        <Grid Width="500" Height="80" Margin="20,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="Last Refreshed:"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="Light"
+                                       Foreground="#666666"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock x:Name="LastUpdatedText"
+                                       Grid.Column="1"
+                                       Text="Never"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="SemiLight"
+                                       Foreground="Black"
+                                       VerticalAlignment="Center"/>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

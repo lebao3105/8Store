@@ -1,0 +1,42 @@
+﻿<Page
+    x:Class="Win81StoreRevival.ExtendedSplash"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win81StoreRevival"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="#1fa346">
+        <Canvas>
+            <!-- Splash screen image -->
+            <Image x:Name="extendedSplashImage" 
+                   Source="Assets/SplashScreen.png"
+                   Width="620"
+                   Height="300"/>
+
+            <!-- Container centered below the splash image -->
+            <StackPanel x:Name="loadingContainer"
+                        Orientation="Vertical"
+                        HorizontalAlignment="Center">
+
+                <!-- Progress ring centered in StackPanel -->
+                <ProgressRing x:Name="splashProgressRing" 
+                              IsActive="True" 
+                              Width="67" 
+                              Height="59"
+                              Foreground="White"
+                              HorizontalAlignment="Center"/>
+
+                <!-- Text centered under the spinner -->
+                <TextBlock x:Name="splashTextBlock"
+           FontFamily="Segoe UI"
+           FontSize="17"
+           FontWeight="Light"
+           Foreground="White"
+           HorizontalAlignment="Center"
+           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Canvas>
+    </Grid>
+</Page>

@@ -1,0 +1,631 @@
+﻿<Page
+    x:Class="Win81StoreRevival.AppDetailsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win81StoreRevival"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid x:Name="MainContentGrid" Background="White">
+        <!-- Top Navigation Bar -->
+        <Grid Background="#00AA4F" Height="65" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="TopAppsButton"
+                    Content="Back" 
+                    Grid.Column="1"
+                    Style="{StaticResource NavigationBackButtonNormalStyle}"
+                    Background="Transparent" 
+                    Foreground="White"
+                    FontWeight="SemiLight"
+                    FontSize="20"
+                    Margin="20,10,0,0"
+                    VerticalAlignment="Top"
+                    Padding="10,5"
+                    Click="BackButton_Click"
+                    BorderBrush="White"
+                    HorizontalAlignment="Left"/>
+        </Grid>
+
+        <!-- Download Progress Bar (Initially Hidden) -->
+        <Grid x:Name="ProgressBarContainer"
+              Height="8"
+              VerticalAlignment="Top"
+              Margin="0,65,0,0"
+              Background="Transparent"
+              Visibility="Collapsed">
+            <ProgressBar x:Name="DownloadProgressBar"
+                         Height="8"
+                         HorizontalAlignment="Stretch"
+                         VerticalAlignment="Stretch"
+                         Background="#E0E0E0"
+                         Foreground="#00AA4F"
+                         Minimum="0"
+                         Maximum="100"
+                         Value="0"
+                         IsIndeterminate="False"/>
+            <TextBlock x:Name="ProgressText"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontFamily="Segoe UI"
+                       FontSize="12"
+                       FontWeight="Light"
+                       Foreground="White"
+                       Text="0%"/>
+        </Grid>
+
+        <!-- Main Content -->
+        <Grid x:Name="MainContent" Margin="0,65,0,0">
+            <Grid.Background>
+                <ImageBrush Stretch="UniformToFill" ImageSource="Assets/Store.png"/>
+            </Grid.Background>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="400"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Content Column -->
+            <ScrollViewer Grid.Column="0" 
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="40,40,40,40">
+                    <!-- App Title -->
+                    <TextBlock x:Name="AppTitleText"
+                               Text="{Binding Name}"
+                               FontFamily="Segoe UI"
+                               FontSize="48"
+                               FontWeight="ExtraLight"
+                               Foreground="Black"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,10"/>
+
+                    <!-- Separator Line -->
+                    <Rectangle Height="2" 
+                               Fill="#E0E0E0" 
+                               HorizontalAlignment="Left"
+                               Width="400"
+                               Margin="0,0,0,20"/>
+
+                    <!-- App Icon -->
+                    <Border Width="120" 
+                            Height="120" 
+                            Background="#0078D7"
+                            CornerRadius="0"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,20">
+                        <Image Source="{Binding IconUrl}"
+                               Stretch="UniformToFill"
+                               ImageFailed="Image_ImageFailed"/>
+                    </Border>
+
+                    <!-- FREE and Rating -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <!-- FREE Text -->
+                        <Border Background="#00AA4F"
+                                CornerRadius="2"
+                                Padding="12,6,12,6"
+                                Margin="0,0,20,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="FREE"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="SemiLight"
+                                       Foreground="White"/>
+                        </Border>
+
+                        <!-- Rating -->
+                        <StackPanel Orientation="Horizontal" 
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="★"
+                                       FontSize="24"
+                                       Foreground="#FFB400"
+                                       Margin="0,0,5,0"/>
+                            <TextBlock Text="{Binding ReviewStats.StarRatingDisplay}"
+                                       FontFamily="Segoe UI"
+                                       FontSize="20"
+                                       FontWeight="Light"
+                                       Foreground="Black"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Published by -->
+                    <TextBlock x:Name="PublisherText"
+                               FontFamily="Segoe UI"
+                               FontSize="20"
+                               FontWeight="Light"
+                               Foreground="#666666"
+                               Margin="0,0,0,20">
+                        <Run Text="Published by "/>
+                        <Run Text="{Binding Publisher}" FontWeight="SemiLight"/>
+                    </TextBlock>
+
+                    <!-- Get once text -->
+                    <Border Background="#F5F5F5"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="15,12"
+                            Margin="0,0,0,30">
+                        <StackPanel Orientation="Horizontal">
+                            <SymbolIcon Symbol="Shop"
+                                        Foreground="#00AA4F"
+                                        Width="24"
+                                        Height="24"
+                                        Margin="0,0,10,0"
+                                        VerticalAlignment="Center"/>
+                            <TextBlock Text="Get once, download on compatible Windows Phones too"
+                                       FontFamily="Segoe UI"
+                                       FontSize="16"
+                                       FontWeight="Light"
+                                       Foreground="#666666"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Suggested Apps Section -->
+                    <StackPanel x:Name="SuggestedAppsSection" 
+                                Margin="0,0,0,40">
+                        <!-- Section Title -->
+                        <TextBlock Text="Suggested"
+                                   FontFamily="Segoe UI"
+                                   FontSize="28"
+                                   FontWeight="ExtraLight"
+                                   Foreground="Black"
+                                   Margin="0,0,0,20"/>
+
+                        <!-- Suggested Apps Horizontal List -->
+                        <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                                      VerticalScrollBarVisibility="Disabled"
+                                      Height="250">
+                            <ListView x:Name="SuggestedAppsListView"
+                                      ItemsSource="{Binding SuggestedApps}"
+                                      SelectionMode="Single"
+                                      IsItemClickEnabled="True"
+                                      ItemClick="SuggestedApp_ItemClick"
+                                      ScrollViewer.HorizontalScrollMode="Enabled"
+                                      ScrollViewer.HorizontalScrollBarVisibility="Hidden"
+                                      ScrollViewer.VerticalScrollMode="Disabled"
+                                      ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                                <ListView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Width="380" Height="220" Margin="10,0,10,0"
+                                              Background="Transparent">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Square Image on LEFT (120x120) -->
+                                            <Border Grid.Column="0" 
+                                                    Width="120" Height="120" 
+                                                    Background="#0078D7"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
+                                                <Image Source="{Binding IconUrl}" 
+                                                       Stretch="UniformToFill"
+                                                       ImageFailed="Image_ImageFailed"/>
+                                            </Border>
+
+                                            <!-- Title and Publisher on RIGHT -->
+                                            <StackPanel Grid.Column="1" 
+                                                        Margin="25,0,0,0"
+                                                        VerticalAlignment="Center"
+                                                        HorizontalAlignment="Left"
+                                                        Width="220">
+                                                <!-- Title -->
+                                                <TextBlock Text="{Binding Name}" 
+                                                           FontFamily="Segoe UI"
+                                                           FontSize="22"
+                                                           FontWeight="SemiLight"
+                                                           Foreground="Black"
+                                                           TextWrapping="Wrap"
+                                                           HorizontalAlignment="Left"
+                                                           TextAlignment="Left"
+                                                           MaxHeight="80"
+                                                           LineHeight="24"
+                                                           TextTrimming="CharacterEllipsis"/>
+
+                                                <!-- Publisher below title -->
+                                                <TextBlock Text="{Binding Publisher}" 
+                                                           FontFamily="Segoe UI"
+                                                           FontSize="16"
+                                                           Foreground="#666666"
+                                                           FontWeight="Light"
+                                                           TextWrapping="Wrap"
+                                                           HorizontalAlignment="Left"
+                                                           TextAlignment="Left"
+                                                           Margin="0,8,0,0"
+                                                           MaxHeight="60"
+                                                           LineHeight="20"
+                                                           TextTrimming="CharacterEllipsis"/>
+
+                                                <!-- Star rating below publisher -->
+                                                <TextBlock Text="{Binding ReviewStats.StarRatingDisplay}" 
+                                                           Foreground="#FFB400"
+                                                           FontSize="14"
+                                                           FontWeight="Light"
+                                                           HorizontalAlignment="Left"
+                                                           Margin="0,5,0,0"/>
+
+                                                <!-- Version below star rating -->
+                                                <TextBlock Text="{Binding Version}" 
+                                                           FontFamily="Segoe UI"
+                                                           FontSize="14"
+                                                           Foreground="#999999"
+                                                           FontWeight="Light"
+                                                           HorizontalAlignment="Left"
+                                                           Margin="0,5,0,0"
+                                                           TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ListView.ItemTemplate>
+
+                                <ListView.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ListView.ItemsPanel>
+
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Top"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="IsTabStop" Value="False"/>
+                                        <Setter Property="Width" Value="400"/>
+                                        <Setter Property="Height" Value="250"/>
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                            </ListView>
+                        </ScrollViewer>
+                    </StackPanel>
+
+                    <!-- Description Section -->
+                    <StackPanel Margin="0,0,0,40">
+                        <!-- Description Title -->
+                        <TextBlock Text="Description:"
+                                   FontFamily="Segoe UI"
+                                   FontSize="24"
+                                   FontWeight="ExtraLight"
+                                   Foreground="Black"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Description Text -->
+                        <TextBlock Text="{Binding Description}"
+                                   FontFamily="Segoe UI"
+                                   FontSize="18"
+                                   FontWeight="Light"
+                                   Foreground="#333333"
+                                   TextWrapping="Wrap"
+                                   LineHeight="28"
+                                   Margin="0,0,0,30"/>
+                    </StackPanel>
+
+                    <!-- Languages Section -->
+                    <Border Background="#F5F5F5"
+                            BorderBrush="#E0E0E0"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="15"
+                            Margin="0,0,0,40">
+                        <StackPanel>
+                            <TextBlock Text="Languages"
+                                       FontFamily="Segoe UI"
+                                       FontSize="16"
+                                       FontWeight="SemiLight"
+                                       Foreground="Black"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Chinese (China)"
+                                       FontFamily="Segoe UI"
+                                       FontSize="14"
+                                       FontWeight="Light"
+                                       Foreground="#666666"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Reviews Section - Added back -->
+                    <StackPanel x:Name="ReviewsSection"
+                                Margin="0,0,0,40">
+                        <!-- Reviews Title -->
+                        <TextBlock Text="Reviews" 
+                                   FontSize="28" 
+                                   FontWeight="ExtraLight"
+                                   Foreground="Black"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Reviews Statistics -->
+                        <Grid Margin="0,0,0,20" Background="#F5F5F5">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Average Rating -->
+                            <StackPanel Grid.Column="0" Margin="20,20,30,20">
+                                <TextBlock x:Name="AverageRatingText" 
+                                           Text="0.0" 
+                                           FontSize="48" 
+                                           FontWeight="ExtraLight"
+                                           Foreground="#00AA4F"/>
+                                <TextBlock x:Name="TotalReviewsText" 
+                                           Text="0 reviews" 
+                                           FontSize="14" 
+                                           FontWeight="ExtraLight"
+                                           Foreground="#666666"/>
+                            </StackPanel>
+
+                            <!-- Stars Rating -->
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,20,0">
+                                <TextBlock Text="Rate this app:" 
+                                           FontSize="16" 
+                                           FontWeight="ExtraLight"
+                                           Foreground="Black"
+                                           Margin="0,0,0,10"/>
+                                <ComboBox x:Name="RatingComboBox" 
+                                          Width="200"
+                                          SelectedIndex="4">
+                                    <ComboBoxItem Tag="1" FontWeight="ExtraLight">★ Poor</ComboBoxItem>
+                                    <ComboBoxItem Tag="2" FontWeight="ExtraLight">★★ Fair</ComboBoxItem>
+                                    <ComboBoxItem Tag="3" FontWeight="ExtraLight">★★★ Average</ComboBoxItem>
+                                    <ComboBoxItem Tag="4" FontWeight="ExtraLight">★★★★ Good</ComboBoxItem>
+                                    <ComboBoxItem Tag="5" FontWeight="ExtraLight">★★★★★ Excellent</ComboBoxItem>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- Login/Signup Prompt -->
+                        <Border x:Name="LoginPrompt"
+                                Background="#FFF3CD"
+                                BorderBrush="#FFEEBA"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Padding="15"
+                                Margin="0,0,0,15"
+                                Visibility="Collapsed">
+                            <StackPanel>
+                                <TextBlock Text="Sign in to write a review"
+                                           FontWeight="SemiBold"
+                                           Foreground="#856404"
+                                           Margin="0,0,0,10"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button x:Name="LoginButton"
+                                            Content="Sign In"
+                                            Click="LoginButton_Click"
+                                            Background="#00AA4F"
+                                            Foreground="White"
+                                            Padding="15,10"
+                                            Margin="0,0,10,0"/>
+                                    <Button x:Name="SignUpButton"
+                                            Content="Create Account"
+                                            Click="SignUpButton_Click"
+                                            Background="Transparent"
+                                            Foreground="#00AA4F"
+                                            BorderBrush="#00AA4F"
+                                            BorderThickness="1"
+                                            Padding="15,10"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Review Input (shown when logged in) -->
+                        <StackPanel x:Name="ReviewInputPanel"
+                                    Visibility="Collapsed"
+                                    Margin="0,0,0,15">
+                            <TextBox x:Name="ReviewTextBox"
+                                     PlaceholderText="Write your review here..."
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     MinHeight="100"
+                                     FontWeight="ExtraLight"
+                                     FontFamily="Segoe UI"
+                                     Margin="0,0,0,10"/>
+
+                            <Button x:Name="SubmitReviewButton"
+                                    Content="Submit Review"
+                                    Click="SubmitReviewButton_Click"
+                                    Background="#00AA4F"
+                                    Foreground="White"
+                                    HorizontalAlignment="Right"
+                                    Padding="20,10"/>
+                        </StackPanel>
+
+                        <!-- Loading Progress -->
+                        <ProgressRing x:Name="ReviewsLoadingProgress"
+                                      IsActive="False"
+                                      Height="40"
+                                      Width="40"
+                                      HorizontalAlignment="Center"
+                                      Margin="0,20"
+                                      Visibility="Collapsed"/>
+
+                        <!-- Reviews List -->
+                        <ListView x:Name="ReviewsListView"
+                                  MaxHeight="400"
+                                  ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                  BorderThickness="0">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#FAFAFA"
+                                            BorderBrush="#E0E0E0"
+                                            BorderThickness="0,0,0,1"
+                                            Padding="15"
+                                            Margin="0,0,0,5">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <!-- User and Rating -->
+                                            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,5">
+                                                <TextBlock Text="{Binding Username}"
+                                                           FontWeight="ExtraLight"
+                                                           FontFamily="Segoe UI"
+                                                           Foreground="Black"
+                                                           Margin="0,0,10,0"/>
+
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock Text="{Binding RatingDisplay}"
+                                                               Foreground="#FFB400"
+                                                               FontWeight="ExtraLight"/>
+                                                    <TextBlock Text=" • "
+                                                               Foreground="#666666"
+                                                               FontWeight="ExtraLight"
+                                                               Margin="5,0,5,0"/>
+                                                    <TextBlock Text="{Binding DateDisplay}"
+                                                               Foreground="#666666"
+                                                               FontSize="12"
+                                                               FontWeight="ExtraLight"/>
+                                                </StackPanel>
+
+                                                <!-- Delete Button -->
+                                                <Button x:Name="DeleteReviewButton"
+                                                        Content="×"
+                                                        Click="DeleteReviewButton_Click"
+                                                        Background="Transparent"
+                                                        Foreground="#FF4444"
+                                                        BorderThickness="0"
+                                                        FontSize="16"
+                                                        Width="24"
+                                                        Height="24"
+                                                        Padding="0"
+                                                        HorizontalAlignment="Right"
+                                                        Tag="{Binding Id}"
+                                                        Visibility="Collapsed"/>
+                                            </StackPanel>
+
+                                            <!-- Review Comment -->
+                                            <TextBlock Grid.Row="1"
+                                                       Text="{Binding Comment}"
+                                                       TextWrapping="Wrap"
+                                                       FontSize="14"
+                                                       FontFamily="Segoe UI"
+                                                       FontWeight="ExtraLight"
+                                                       Foreground="#333333"
+                                                       Margin="0,5,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+
+                            <ListView.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Vertical"/>
+                                </ItemsPanelTemplate>
+                            </ListView.ItemsPanel>
+
+                            <ListView.ItemContainerStyle>
+                                <Style TargetType="ListViewItem">
+                                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                    <Setter Property="VerticalContentAlignment" Value="Top"/>
+                                    <Setter Property="Padding" Value="0"/>
+                                    <Setter Property="Margin" Value="0,0,0,10"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="IsTabStop" Value="False"/>
+                                </Style>
+                            </ListView.ItemContainerStyle>
+                        </ListView>
+
+                        <!-- No Reviews Message -->
+                        <TextBlock x:Name="NoReviewsText"
+                                   Text="No reviews yet. Be the first to review!"
+                                   FontSize="16"
+                                   FontFamily="Segoe UI"
+                                   FontWeight="ExtraLight"
+                                   FontStyle="Italic"
+                                   Foreground="#666666"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20"
+                                   Visibility="Collapsed"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Right Column - Video and Action Buttons -->
+            <Grid Grid.Column="1" Margin="0,40,40,40">
+                <StackPanel>
+                    <!-- Video Player -->
+                    <Border BorderBrush="#E0E0E0" 
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Margin="0,0,0,30"
+                            Background="Black">
+                        <MediaElement x:Name="AppVideoPlayer"
+                                      Width="350"
+                                      Height="200"
+                                      AutoPlay="False"
+                                      AreTransportControlsEnabled="True"
+                                      Source="tutorial.mp4"/>
+                    </Border>
+
+                    <!-- Download Button -->
+                    <Button x:Name="DownloadButton"
+                            Background="#00AA4F"
+                            Content="DOWNLOAD"
+                            Foreground="White"
+                            FontSize="20"
+                            FontWeight="SemiLight"
+                            Width="350"
+                            Height="60"
+                            Margin="0,0,0,20"
+                            Click="DownloadButton_Click"/>
+
+                    <!-- Report Button -->
+                    <Button x:Name="ReportButton"
+                            Background="#666666"
+                            Content="REPORT ERROR"
+                            Foreground="White"
+                            FontSize="20"
+                            FontWeight="SemiLight"
+                            Width="350"
+                            Height="60"
+                            Margin="0,0,0,30"
+                            Click="ReportButton_Click"/>
+
+                    <!-- Download Status -->
+                    <TextBlock x:Name="DownloadStatusText"
+                               FontFamily="Segoe UI"
+                               FontSize="16"
+                               FontWeight="Light"
+                               Foreground="#666666"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,20"
+                               HorizontalAlignment="Center"
+                               TextAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+
+        <!-- Loading Indicator for Suggested Apps -->
+        <Grid x:Name="LoadingPanel"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Center"
+              Background="#80FFFFFF"
+              Visibility="Collapsed">
+            <StackPanel>
+                <ProgressRing x:Name="LoadingRing"
+                              IsActive="True"
+                              Width="60"
+                              Height="60"
+                              Foreground="#00AA4F"/>
+                <TextBlock Text="Loading..."
+                           FontFamily="Segoe UI"
+                           FontSize="20"
+                           FontWeight="Light"
+                           Foreground="#666666"
+                           Margin="0,20,0,0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

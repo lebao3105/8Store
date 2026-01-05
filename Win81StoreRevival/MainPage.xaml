@@ -1,0 +1,543 @@
+﻿<Page
+    x:Name="MainStorePage"
+    x:Class="Win81StoreRevival.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win81StoreRevival"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <!-- DataTemplate for 3x6 grid items (Left icon, Right text) -->
+        <DataTemplate x:Key="FeaturedGridItemTemplate">
+            <Border Background="Transparent" Width="325" Height="80" Tapped="AppItem_Tapped" HorizontalAlignment="Left" Margin="0,0,20,10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,0">
+                    <Border Background="Gray" Width="75" Height="75">
+                        <Image Stretch="UniformToFill" Source="{Binding IconUrl}"/>
+                    </Border>
+                    <StackPanel Orientation="Vertical" Margin="10,5,0,0" VerticalAlignment="Center">
+                        <TextBlock FontWeight="Light" TextTrimming="CharacterEllipsis" Text="{Binding Name}" Foreground="Black" FontSize="24" />
+                        <TextBlock FontWeight="Light" TextTrimming="CharacterEllipsis" Text="{Binding Publisher}" Foreground="Black" FontSize="18" />
+                        <!-- Add star rating here -->
+                        <TextBlock Text="{Binding ReviewStats.StarRatingDisplay}" 
+                                   Foreground="#FFB400"
+                                   FontSize="14"
+                                   FontWeight="Light"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- DataTemplate for app items (Vertical list) -->
+        <DataTemplate x:Key="AppItemTemplate">
+            <Border Background="Transparent" Tapped="AppItem_Tapped">
+                <Grid Width="500" Height="150" Margin="0,0,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="140"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Square Image on LEFT WITHOUT BORDER -->
+                    <Grid Grid.Column="0" 
+                          Width="120" 
+                          Height="120"
+                          HorizontalAlignment="Center"
+                          VerticalAlignment="Center">
+                        <Image Source="{Binding IconUrl}" 
+                               Width="120"
+                               Height="120"
+                               Stretch="UniformToFill"
+                               ImageFailed="Image_ImageFailed"/>
+                    </Grid>
+
+                    <!-- Title and Publisher on RIGHT (Stacked Vertically) -->
+                    <StackPanel Grid.Column="1" 
+                                Margin="20,0,0,0"
+                                VerticalAlignment="Center"
+                                HorizontalAlignment="Left">
+                        <!-- BIG Title (Extra Light, Black, wraps to multiple lines) -->
+                        <TextBlock Text="{Binding Name}" 
+                                   FontFamily="Segoe UI"
+                                   FontSize="28"
+                                   FontWeight="ExtraLight"
+                                   Foreground="Black"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Left"
+                                   MaxHeight="80"
+                                   LineHeight="32"/>
+
+                        <!-- Publisher below title (smaller text) -->
+                        <TextBlock Text="{Binding Publisher}" 
+                                   FontFamily="Segoe UI"
+                                   FontSize="20"
+                                   Foreground="Black"
+                                   FontWeight="ExtraLight"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,8,0,0"
+                                   MaxHeight="60"
+                                   LineHeight="24"/>
+
+                        <!-- Star rating below publisher -->
+                        <TextBlock Text="{Binding ReviewStats.StarRatingDisplay}" 
+                                   Foreground="#FFB400"
+                                   FontSize="16"
+                                   FontWeight="Light"
+                                   Margin="0,5,0,0"
+                                   HorizontalAlignment="Left"/>
+
+                        <!-- Version below star rating (smallest text) -->
+                        <TextBlock Text="{Binding Version}" 
+                                   FontFamily="Segoe UI"
+                                   FontSize="16"
+                                   Foreground="Black"
+                                   FontWeight="ExtraLight"
+                                   HorizontalAlignment="Left"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </Page.Resources>
+
+
+    <!-- Main Grid -->
+    <Grid Background="White">
+
+        <!-- Green Header (Fixed at top) -->
+        <Grid Background="#00AA4F" Height="65" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Store Logo and Name -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="40,0,0,0" VerticalAlignment="Center">
+                <Image Source="/Assets/SmallLogo.scale-100.png" Width="30" Height="30"/>
+                <TextBlock Text="8Store" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="20" Foreground="White"/>
+            </StackPanel>
+
+            <!-- Navigation Menu -->
+            <StackPanel Grid.Column="1" 
+                        Orientation="Horizontal" 
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Margin="30,0,0,0">
+                <Button x:Name="TopAppsButton"
+                        Content="Top charts" 
+                        Background="Transparent" 
+                        Foreground="White"
+                        FontWeight="SemiLight"
+                        FontSize="20"
+                        Margin="0,0,20,0"
+                        Padding="10,5"
+                        Click="TopAppsButton_Click"
+                        BorderBrush="{x:Null}"/>
+
+                <Button x:Name="CollectionsButton"
+                        Content="Dependencies" 
+                        Background="Transparent" 
+                        Foreground="White"
+                        FontWeight="SemiLight"
+                        FontSize="20"
+                        Margin="0,0,20,0"
+                        Padding="10,5" 
+                        Click="CollectionsButton_Click"
+                        BorderBrush="{x:Null}"/>
+
+                <Button x:Name="DownloadHubButton"
+                        Content="My Downloads" 
+                        Background="Transparent" 
+                        Foreground="White"
+                        FontWeight="SemiLight"
+                        FontSize="20"
+                        Margin="0,0,20,0"
+                        Padding="10,5" 
+                        Click="DownloadHubButton_Click"
+                        BorderBrush="{x:Null}"/>
+            </StackPanel>
+
+            <!-- Search Box -->
+            <Border Grid.Column="2" HorizontalAlignment="Right" Margin="0,0,20,0" Height="45" Width="300" Background="White" Opacity="0.7">
+                <Grid Tapped="Border_Tapped_1">
+                    <TextBlock Text="Search for apps" Foreground="Gray" FontSize="24" Margin="10,10,0,0" FontWeight="Light"/>
+                </Grid>
+            </Border>
+        </Grid>
+
+
+        <!-- HUB CONTROL (Windows 8.1 Store Style) -->
+        <Hub x:Name="MainHub"
+             Margin="0,65,0,0"
+             VerticalAlignment="Stretch">
+
+            <Hub.Header>
+                <TextBlock Text="8Store" Foreground="Black" FontSize="52" Margin="40,-45,0,0"/>
+            </Hub.Header>
+
+            <Hub.Background>
+                <ImageBrush ImageSource="Assets/Store.png"/>
+            </Hub.Background>
+
+            <!-- Add animations for Hub sections -->
+            <Hub.Transitions>
+                <TransitionCollection>
+                    <EntranceThemeTransition FromHorizontalOffset="150"/>
+                </TransitionCollection>
+            </Hub.Transitions>
+
+            <!-- Hub Section 1: SPOTLIGHT -->
+            <HubSection Width="1050"
+                        Margin="40,-20,-20,0"
+                        Background="Transparent"
+                        IsHeaderInteractive="True">
+                <HubSection.Header>
+                    <TextBlock Text="Spotlight" Foreground="Black"/>
+                </HubSection.Header>
+                <DataTemplate>
+                    <StackPanel Width="1100" Orientation="Horizontal">
+                        <StackPanel Orientation="Vertical" Margin="0,0,5,0">
+                            <Border HorizontalAlignment="Left" Background="#FF029325" Tapped="Border_Tapped" Width="505" Height="330" Margin="0,0,0,15">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="50"/>
+                                    </Grid.RowDefinitions>
+                                    <Image x:Name="SpotlightImage" 
+                                           Height="Auto"
+                                           Grid.Row="0"
+                                           Source="Assets/spotlight_test.png"
+                                           HorizontalAlignment="Left" 
+                                           Width="625" 
+                                           Margin="0,0,0,15"/>
+                                    <TextBlock Text="8Store AppX Upload Portal now updated!"
+                                               FontFamily="Segoe UI"
+                                               FontSize="22"
+                                               FontWeight="Light"
+                                               Foreground="White"
+                                               Grid.Row="1"
+                                               Margin="10,-10,0,0"/>
+                                    <TextBlock Text="Now with dark mode and others, check it out!"
+                                               FontFamily="Segoe UI"
+                                               Grid.Row="1"
+                                               FontSize="17"
+                                               FontWeight="Light"
+                                               Foreground="White"
+                                               Margin="10,22,0,5"/>
+                                </Grid>
+                            </Border>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Background="#FFFFB738" Width="245" Height="160" Margin="0,0,15,0" Tapped="MSNNews_Tapped">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="55"/>
+                                        </Grid.RowDefinitions>
+                                        <Image Grid.Row="0" Source="https://is2-ssl.mzstatic.com/image/thumb/Purple2/v4/57/2e/c3/572ec341-c56a-00c6-7486-fe80c30d709c/pr_source.png/0x0ss-85.jpg"/>
+                                        <Border Background="#FFE89400" Grid.Row="1">
+                                            <StackPanel>
+                                                <TextBlock Text="Cut The Rope Full" FontSize="18" Padding="7,7,0,0"/>
+                                                <TextBlock Text="ZeptoLab" FontSize="16" Margin="7,0,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                                <Border Background="Red" Width="245" Tapped="Fresh_Tapped" Height="160" Margin="0,0,10,0">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="55"/>
+                                        </Grid.RowDefinitions>
+
+                                        <Image Grid.Row="0" Source="https://newvintage.org/wp-content/uploads/2021/03/youtube_web.jpeg"/>
+
+                                        <Border Background="#FFC30000" Grid.Row="1">
+                                            <StackPanel>
+                                                <TextBlock Text="YouTube for Windows 8.1" FontSize="18" Padding="7,7,0,0"/>
+                                                <TextBlock Text="Zemonkamin" FontSize="16" Margin="7,0,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical" Margin="0,0,15,0">
+                            <Border Background="#FF003B91" Width="245" Height="160" Margin="0,0,0,15" Tapped="OTS_Tapped">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="55"/>
+                                    </Grid.RowDefinitions>
+                                    <Image Grid.Row="0" Source="https://i.ibb.co//Rkbr6LgC//757de76ad56f84e8eb563b9629468167.png"/>
+                                    <Border Background="#FF0058D8" Grid.Row="1">
+                                        <StackPanel>
+                                            <TextBlock Text="OpenTracks Desktop" FontSize="18" Foreground="White" Padding="7,7,0,0"/>
+                                            <TextBlock Text="ChockingNetDude" FontSize="16" Foreground="White" Margin="7,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                            <Border Background="#FF00A7F5" Width="245" Height="330" Tapped="Accu_Tapped">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="55"/>
+                                    </Grid.RowDefinitions>
+                                    <Image Grid.Row="0" Source="http://images.weserv.nl/?url=https://i.ibb.co/WjnmYZz/Logo-scale-180.png"/>
+                                    <Border Background="#FF009BC9" Grid.Row="1">
+                                        <StackPanel>
+                                            <TextBlock Text="Twitter (Bluetweety)" FontSize="18" Foreground="White" Padding="7,7,0,0"/>
+                                            <TextBlock Text="migbrunluz" FontSize="16" Foreground="White" Margin="7,0,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                        <StackPanel Orientation="Vertical">
+                            <Border Width="160" Height="160" Tapped="Border_Tapped_1" Background="#00AA4F" Margin="0,0,0,15">
+                                <TextBlock Text="All apps" Padding="7" FontWeight="Light" FontSize="28" VerticalAlignment="Bottom" Foreground="White"/>
+                            </Border>
+                            <Border Width="160" Height="160" Background="#00AA4F" Margin="0,0,0,15">
+                                <TextBlock Text="Collections" FontWeight="Light" Padding="7" FontSize="28" VerticalAlignment="Bottom" Foreground="White"/>
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </HubSection>
+
+            <!-- Hub Section 2: SPECIAL PICKS -->
+            <HubSection Width="600"
+                        Margin="40,-20,-20,40"
+                        Background="Transparent">
+                <HubSection.Header>
+                    <TextBlock Text="Staff picks" Foreground="Black"/>
+                </HubSection.Header>
+                <DataTemplate>
+                    <StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      Height="700">
+                            <ListView x:Name="SpecialPicksListView"
+                                      ItemTemplate="{StaticResource AppItemTemplate}"
+                                      SelectionMode="None"
+                                      IsItemClickEnabled="False"
+                                      ShowsScrollingPlaceholders="True">
+
+                                <ListView.ItemContainerTransitions>
+                                    <TransitionCollection>
+                                        <AddDeleteThemeTransition/>
+                                        <ContentThemeTransition/>
+                                        <ReorderThemeTransition/>
+                                        <EntranceThemeTransition/>
+                                    </TransitionCollection>
+                                </ListView.ItemContainerTransitions>
+
+                                <ListView.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Vertical"/>
+                                    </ItemsPanelTemplate>
+                                </ListView.ItemsPanel>
+
+                                <ListView.ItemContainerStyle>
+                                    <Style TargetType="ListViewItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Margin" Value="0,0,0,10"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                    </Style>
+                                </ListView.ItemContainerStyle>
+                            </ListView>
+                        </ScrollViewer>
+                    </StackPanel>
+                </DataTemplate>
+            </HubSection>
+
+            <!-- Hub Section 3: FEATURED -->
+            <HubSection Width="700"
+                        Margin="0,-20,40,0"
+                        Background="Transparent">
+                <HubSection.Header>
+                    <TextBlock Text="Featured" Foreground="Black"/>
+                </HubSection.Header>
+                <DataTemplate>
+                    <StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      Height="650">
+                            <GridView x:Name="FeaturedGridView"
+                                      ItemTemplate="{StaticResource FeaturedGridItemTemplate}"
+                                      SelectionMode="None"
+                                      IsItemClickEnabled="False"
+                                      Width="700"
+                                      ShowsScrollingPlaceholders="True">
+
+                                <!-- Add animations for grid items -->
+                                <GridView.ItemContainerTransitions>
+                                    <TransitionCollection>
+                                        <AddDeleteThemeTransition/>
+                                        <ContentThemeTransition/>
+                                        <ReorderThemeTransition/>
+                                        <EntranceThemeTransition>
+                                            <EntranceThemeTransition.FromHorizontalOffset>300</EntranceThemeTransition.FromHorizontalOffset>
+                                            <EntranceThemeTransition.FromVerticalOffset>0</EntranceThemeTransition.FromVerticalOffset>
+                                        </EntranceThemeTransition>
+                                    </TransitionCollection>
+                                </GridView.ItemContainerTransitions>
+
+                                <GridView.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapGrid Orientation="Horizontal"
+                                                  MaximumRowsOrColumns="3"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Top"/>
+                                    </ItemsPanelTemplate>
+                                </GridView.ItemsPanel>
+
+                                <GridView.ItemContainerStyle>
+                                    <Style TargetType="GridViewItem">
+                                        <Setter Property="Margin" Value="0"/>
+                                        <Setter Property="Padding" Value="0"/>
+                                        <Setter Property="Width" Value="320"/>
+                                        <Setter Property="Height" Value="120"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="IsTabStop" Value="False"/>
+                                    </Style>
+                                </GridView.ItemContainerStyle>
+                            </GridView>
+                        </ScrollViewer>
+                    </StackPanel>
+                </DataTemplate>
+            </HubSection>
+
+            <!-- Hub Section 4: ACCOUNT -->
+            <HubSection Width="600"
+                        Margin="0,-20,40,40"
+                        Background="Transparent">
+                <HubSection.Header>
+                    <TextBlock Text="Account" Foreground="Black"/>
+                </HubSection.Header>
+
+                <DataTemplate>
+                    <StackPanel>
+                        <!-- Login/Register Section -->
+                        <Border Background="#F5F5F5" 
+                                CornerRadius="4" 
+                                Padding="20"
+                                Margin="0,0,0,20">
+                            <StackPanel>
+                                <TextBlock Text="Sign in to review apps"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="#333"
+                                           Margin="0,0,0,15"/>
+
+                                <!-- Show when NOT logged in -->
+                                <StackPanel x:Name="NotLoggedInPanel">
+                                    <Button x:Name="AccountLoginButton"
+                                            Content="Sign In"
+                                            Background="#00AA4F"
+                                            Foreground="White"
+                                            Padding="15,10"
+                                            Margin="0,0,0,10"
+                                            Click="AccountLoginButton_Click"/>
+
+                                    <Button x:Name="AccountRegisterButton"
+                                            Content="Create Account"
+                                            Background="Transparent"
+                                            Foreground="#00AA4F"
+                                            BorderBrush="#00AA4F"
+                                            BorderThickness="1"
+                                            Padding="15,10"
+                                            Click="AccountRegisterButton_Click"/>
+                                </StackPanel>
+
+                                <!-- Show when logged in -->
+                                <StackPanel x:Name="LoggedInPanel" Visibility="Collapsed">
+                                    <TextBlock x:Name="AccountWelcomeText"
+                                               Text="Welcome!"
+                                               FontSize="18"
+                                               FontWeight="SemiBold"
+                                               Margin="0,0,0,10" Foreground="Black"/>
+
+                                    <TextBlock x:Name="AccountEmailText"
+                                               Text=""
+                                               FontSize="14"
+                                               Foreground="#666"
+                                               Margin="0,0,0,10"/>
+
+                                    <Button x:Name="AccountLogoutButton"
+                                            Content="Sign Out"
+                                            Background="Transparent"
+                                            Foreground="#FF4444"
+                                            BorderBrush="#FF4444"
+                                            BorderThickness="1"
+                                            Padding="15,10"
+                                            Click="AccountLogoutButton_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Account Info -->
+                        <TextBlock Text="Your Reviews"
+                                   FontSize="24"
+                                   FontWeight="Light"
+                                   Foreground="Black"
+                                   Margin="0,0,0,15"/>
+
+                        <TextBlock Text="Sign in to view and manage your app reviews"
+                                   FontSize="16"
+                                   Foreground="#666"
+                                   TextWrapping="Wrap"
+                                   MaxWidth="500"/>
+
+                        <!-- App Stats -->
+                        <StackPanel Margin="0,20,0,0">
+                            <TextBlock Text="Store Statistics"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,10" Foreground="Black"/>
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                    <TextBlock Text="Total Apps"
+                                               FontSize="14"
+                                               Foreground="#666"/>
+                                    <TextBlock x:Name="TotalAppsText"
+                                               Text="Loading..."
+                                               FontSize="24"
+                                               FontWeight="Light"
+                                               Foreground="#00AA4F"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Publishers"
+                                               FontSize="14"
+                                               Foreground="#666"/>
+                                    <TextBlock x:Name="PublishersText"
+                                               Text="Loading..."
+                                               FontSize="24"
+                                               FontWeight="Light"
+                                               Foreground="#00AA4F"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </DataTemplate>
+            </HubSection>
+
+        </Hub>
+    </Grid>
+</Page>

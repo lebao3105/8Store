@@ -1,0 +1,164 @@
+﻿<Page
+    x:Class="Win81StoreRevival.DownloadsHub"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Win81StoreRevival"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Grid Background="White">
+
+        <!-- Green Header -->
+        <Grid Background="#00AA4F" Height="65" VerticalAlignment="Top">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="BackButton"
+                    Grid.Column="0"
+                    Content="← Back"
+                    Background="Transparent" 
+                    Foreground="White"
+                    FontWeight="SemiLight"
+                    FontSize="20"
+                    Margin="20,0,0,0"
+                    Padding="10,5"
+                    Click="BackButton_Click"
+                    BorderBrush="{x:Null}"/>
+
+            <TextBlock Grid.Column="1"
+                       Text="Downloads"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Center"
+                       FontSize="24"
+                       Foreground="White"/>
+
+            <Border Grid.Column="2" Width="100"/>
+        </Grid>
+
+        <!-- Downloads Content -->
+        <ScrollViewer Margin="0,65,0,0"
+                      VerticalScrollBarVisibility="Auto">
+
+            <StackPanel Margin="40,20,40,40">
+                <!-- Title -->
+                <TextBlock Text="Your Downloads" 
+                           Foreground="Black" 
+                           FontSize="36" 
+                           FontWeight="Light"/>
+
+                <!-- Active Downloads -->
+                <TextBlock Text="Active Downloads" 
+                           Foreground="Black"
+                           FontSize="24"
+                           Margin="0,30,0,20"/>
+
+                <!-- List of Downloads -->
+                <ListView x:Name="ActiveDownloadsListView"
+                          SelectionMode="None"
+                          IsItemClickEnabled="False">
+
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#F5F5F5" 
+                                    CornerRadius="4"
+                                    Margin="0,0,0,15"
+                                    Padding="20">
+                                <StackPanel>
+                                    <!-- App Name -->
+                                    <TextBlock Text="{Binding AppName}" 
+                                               FontSize="22" 
+                                               FontWeight="SemiBold"
+                                               Foreground="#333"/>
+
+                                    <!-- Status -->
+                                    <TextBlock Text="{Binding Status}" 
+                                               FontSize="16" 
+                                               Foreground="#666"
+                                               Margin="0,5,0,10"/>
+
+                                    <!-- Progress Bar -->
+                                    <ProgressBar Value="{Binding Progress}" 
+                                                 Maximum="100" 
+                                                 Height="8"
+                                                 Foreground="#00AA4F"/>
+
+                                    <!-- Progress Text -->
+                                    <TextBlock Text="{Binding ProgressText}" 
+                                               HorizontalAlignment="Right"
+                                               FontSize="14"
+                                               Foreground="#00AA4F"
+                                               Margin="0,5,0,10"/>
+
+                                    <!-- File Info and Cancel Button -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- File Info -->
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="File:" 
+                                                       FontSize="12" 
+                                                       Foreground="#999"/>
+                                            <TextBlock Text="{Binding FileName}" 
+                                                       FontSize="14" 
+                                                       Foreground="#666"
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding FileSizeText}" 
+                                                       FontSize="12" 
+                                                       Foreground="#999"
+                                                       Margin="0,5,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Cancel Button -->
+                                        <Button Grid.Column="1"
+                                                Content="Cancel"
+                                                Background="#FF4444"
+                                                Foreground="White"
+                                                Padding="15,8"
+                                                Margin="10,0,0,0"
+                                                Click="CancelDownload_Click"
+                                                Tag="{Binding FileName}"
+                                                BorderBrush="{x:Null}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Vertical"/>
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                </ListView>
+
+                <!-- Empty State -->
+                <Border x:Name="EmptyStatePanel"
+                        Visibility="Collapsed"
+                        Background="White"
+                        Padding="40">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="No active downloads"
+                                   FontSize="24"
+                                   Foreground="#666"
+                                   HorizontalAlignment="Center"/>
+                        <TextBlock Text="Downloaded apps will appear here"
+                                   FontSize="16"
+                                   Foreground="#999"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+
+        </ScrollViewer>
+
+    </Grid>
+</Page>
